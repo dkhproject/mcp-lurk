@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.png" alt="mcp-lurk — Learn first, lock later. An MCP security proxy that lets src/main.rs and README.md through and blocks .env" width="800">
+</p>
+
 # mcp-lurk — an MCP security proxy
 
 [![CI](https://github.com/dkhproject/mcp-lurk/actions/workflows/ci.yml/badge.svg)](https://github.com/dkhproject/mcp-lurk/actions/workflows/ci.yml)
@@ -22,21 +26,23 @@ miserable work. So mcp-lurk watches first, and the policy comes
 from calls that really happened.
 
 > **Status: beta, version 0.1.0-beta.1.** The full watch → review →
-> enforce loop works and is covered by automated tests against a
-> mock MCP server. The source is public here, but there is no
-> crates.io release or prebuilt binaries yet. Build from source
-> (below) if you want to try it today.
+> enforce loop works, CI is green on Ubuntu, Windows, and macOS,
+> and prebuilt binaries are on the
+> [releases page](https://github.com/dkhproject/mcp-lurk/releases).
+> A crates.io release is coming separately; until then, use a
+> release binary or build from source (below).
 >
-> When the beta ships, treat it as a beta: bug reports and setup
-> feedback are exactly what it is for, the CLI and policy format
-> may still change before 0.1.0, and it should not be your only
-> layer of security. Behavior is specified in [SPEC.md](SPEC.md);
-> read [Scope and limitations](#scope-and-limitations) before
-> trusting it with anything sensitive.
+> Treat it as a beta: bug reports and setup feedback are exactly
+> what it is for, the CLI and policy format may still change
+> before 0.1.0, and it should not be your only layer of security.
+> Behavior is specified in [SPEC.md](SPEC.md); read
+> [Scope and limitations](#scope-and-limitations) before trusting
+> it with anything sensitive.
 >
-> A 50-second demo video exists and will be linked here at release.
-> The terminal session below is a real run against the repo's mock
-> MCP server, not a mock-up.
+> ▶ [Watch the 50-second demo](https://github.com/dkhproject/mcp-lurk/releases/download/v0.1.0-beta.1/mcp-lurk-demo.mp4)
+> — watch, review, enforce, end to end. The terminal session
+> below is a real run against the repo's mock MCP server, not a
+> mock-up.
 
 ## Try it in 5 minutes (mock server, no MCP client needed)
 
