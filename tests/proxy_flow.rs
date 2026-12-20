@@ -383,7 +383,8 @@ fn client_eof_then_child_closing_stdout_does_not_hang() {
     assert_eq!(status.code(), Some(1));
 }
 
-#[cfg(unix)]
+// Linux only: /dev/full does not exist on macOS.
+#[cfg(target_os = "linux")]
 #[test]
 fn broken_stderr_does_not_panic_the_proxy() {
     // Diagnostics are best-effort: a stderr that cannot be written
