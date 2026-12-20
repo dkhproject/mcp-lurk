@@ -1,0 +1,49 @@
+name: Preset request
+description: Ask for (or offer) a policy preset for an MCP server
+title: "preset: <server-name>"
+labels: ["preset", "good first issue"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Presets live in `presets/` and need no Rust — see
+        `presets/README.md` for the format and safety rules. Tool names
+        in a preset must be verified against the server's own docs or a
+        real `tools/list` response, never guessed.
+  - type: input
+    id: server
+    attributes:
+      label: MCP server
+      description: Name and link to the server's official docs/repo.
+      placeholder: e.g. filesystem — <link to official docs>
+    validations:
+      required: true
+  - type: textarea
+    id: tools
+    attributes:
+      label: Tools (verified)
+      description: >-
+        Tool names exactly as the server exposes them, and where you
+        verified them (docs page or tools/list output). Mark which
+        tools read, which write, and which take filesystem paths.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Proposed scope
+      description: >-
+        What should the preset allow by default, and what must stay
+        denied? Presets are default-deny with narrow allow rules;
+        tool-only allows (no path check) need explicit justification.
+    validations:
+      required: true
+  - type: checkboxes
+    id: tested
+    attributes:
+      label: Testing
+      options:
+        - label: >-
+            I ran the server behind mcp-lurk in watch mode and checked
+            the events / would_deny flags (or I am only requesting,
+            not offering, this preset)
