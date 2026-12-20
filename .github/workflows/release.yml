@@ -1,12 +1,12 @@
 # Release binaries for mcp-lurk.
 #
-# WARNING: this workflow has NEVER run. It is release-readiness
-# scaffolding prepared before the public repo exists. Do NOT create a
-# v* tag to "try it" — tagging is a deliberate release step in
-# RELEASE.md, after CI is green (including windows-latest) and the
-# crate name is secured on crates.io. Pushing a tag like
-# v0.1.0-beta.1 (first release, a prerelease) or v0.1.0 is
-# the only trigger; there is intentionally no workflow_dispatch.
+# Tagging is a deliberate release step in RELEASE.md, after CI is
+# green on all three operating systems. Pushing a tag like
+# v0.1.0-beta.1 (a prerelease) or v0.1.0 is the only trigger;
+# there is intentionally no workflow_dispatch. Creating the
+# release in the GitHub UI also creates the tag and triggers this
+# workflow, so the release step below uploads binaries to an
+# existing release instead of failing on the duplicate.
 name: Release
 
 "on":
@@ -105,7 +105,13 @@ jobs:
           case "${GITHUB_REF_NAME}" in
             *-*) prerelease_flag="--prerelease" ;;
           esac
-          gh release create "${GITHUB_REF_NAME}" dist/* \
-            --repo "${GITHUB_REPOSITORY}" \
-            --title "mcp-lurk ${GITHUB_REF_NAME}" \
-            --generate-notes ${prerelease_flag}
+          if gh release view "${GITHUB_REF_NAME}" \
+               --repo "${GITHUB_REPOSITORY}" > /dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" dist/* \
+              --repo "${GITHUB_REPOSITORY}" --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" dist/* \
+              --repo "${GITHUB_REPOSITORY}" \
+              --title "mcp-lurk ${GITHUB_REF_NAME}" \
+              --generate-notes ${prerelease_flag}
+          fi
