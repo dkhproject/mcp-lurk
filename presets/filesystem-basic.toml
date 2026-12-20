@@ -1,0 +1,51 @@
+# Community Preset: Basic Filesystem MCP Server
+# Safe read/write scoped strictly to project source, tests & docs folders.
+# Use via: mcp-lurk review --preset presets/filesystem-basic.toml
+# (rules become individual [y/N] proposals; nothing is auto-allowed).
+# Check the tool names below against your filesystem server's docs /
+# tools/list output — servers differ, and an unmatched tool name is
+# simply denied by default_action. See presets/README.md.
+# Relative patterns resolve against --cwd (default: mcp-lurk's working
+# directory), "*" stays within one path component, "**" crosses separators
+# and also matches the directory itself — see SPEC.md section 4.5.
+# sensitive_deny is matched case-insensitively on every platform.
+# Submit improvements or new server presets via PR to presets/
+version = 1
+server = "filesystem"
+default_action = "deny"
+sensitive_deny = [
+  "**/.env",
+  "**/.env.*",
+  "**/.git/config",
+  "**/.ssh/**",
+  "**/id_rsa*",
+  "**/id_ed25519*",
+  "**/*.pem",
+  "**/*.key",
+  "**/.aws/credentials",
+  "**/.npmrc",
+]
+
+# Directory listing is read-only metadata, allowed across the project.
+# That still exposes file names/sizes project-wide; narrow it if that
+# matters to you. Note "./**" is deliberately NOT used for the
+# read/write rules below.
+[[rules]]
+tool = "list_directory"
+action = "allow"
+allow_paths = ["./**"]
+
+[[rules]]
+tool = "read_file"
+action = "allow"
+allow_paths = ["./src/**", "./tests/**", "./docs/**", "./README.md", "./Cargo.toml", "./package.json"]
+
+[[rules]]
+tool = "write_file"
+action = "allow"
+allow_paths = ["./src/**", "./tests/**"]
+
+[[rules]]
+tool = "edit_file"
+action = "allow"
+allow_paths = ["./src/**", "./tests/**"]
