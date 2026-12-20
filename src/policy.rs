@@ -1191,9 +1191,15 @@ mod tests {
             normalize_path("./src//main.rs", base).expect("ok"),
             "/project/src/main.rs"
         );
+        // macOS canonicalizes /etc to /private/etc via symlink resolution.
+        let etc_passwd = if cfg!(target_os = "macos") {
+            "/private/etc/passwd"
+        } else {
+            "/etc/passwd"
+        };
         assert_eq!(
             normalize_path("/etc/../etc/passwd", base).expect("ok"),
-            "/etc/passwd"
+            etc_passwd
         );
         assert_eq!(
             normalize_path("../outside.txt", base).expect("ok"),
