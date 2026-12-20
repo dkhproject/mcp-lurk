@@ -1,5 +1,8 @@
 # mcp-lurk — an MCP security proxy
 
+[![CI](https://github.com/dkhproject/mcp-lurk/actions/workflows/ci.yml/badge.svg)](https://github.com/dkhproject/mcp-lurk/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Learn first, lock later.**
 
 mcp-lurk is a tiny Rust stdio proxy for MCP security: it watches the
