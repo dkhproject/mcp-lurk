@@ -1,0 +1,32 @@
+[package]
+name = "mcp-lurk"
+version = "0.1.0-beta.1"
+edition = "2024"
+# Floor set by dependencies, not by our own code: globset 0.4.22 declares
+# rust-version 1.88 (clap/toml/tokio declare 1.85, edition 2024 needs
+# >= 1.85). Not yet verified on a real 1.88 toolchain — see RELEASE.md.
+rust-version = "1.88"
+license = "MIT"
+description = "MCP security proxy: watch tool calls, approve a least-privilege policy, block .env and other sensitive paths"
+readme = "README.md"
+# crates.io allows at most 5 keywords, each at most 20 characters.
+# "model-context-protocol" is 22 characters and would be rejected.
+keywords = ["mcp", "mcp-security", "security", "proxy", "least-privilege"]
+categories = ["command-line-utilities", "development-tools"]
+repository = "https://github.com/dkhproject/mcp-lurk"
+# Keep the published crate to what users and `cargo test` need: src, tests,
+# examples (mock MCP server used by integration tests), presets, and the
+# top-level docs. CI config, release checklist, local issue drafts, and
+# skills/ (the agent skill, distributed through the git repo where agents
+# and skill indexes look for it, not through crates.io) stay in the git
+# repo only.
+exclude = [".github/**", "assets/**", "docs/**", "RELEASE.md", "ROADMAP.md", "skills/**"]
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+globset = "0.4.22"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.54.2", features = ["io-std", "io-util", "process", "rt-multi-thread", "signal", "time", "macros", "sync"] }
+toml = "1.2.3"
