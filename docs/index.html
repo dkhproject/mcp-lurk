@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mcp-lurk — MCP security proxy: block .env, .ssh and *.pem from AI agents</title>
+<meta name="description" content="mcp-lurk is an open-source MCP security proxy for Claude Code, Cursor and Claude Desktop. Watch MCP tool calls first, approve a least-privilege policy rule by rule, then block .env, .ssh and other sensitive paths before they reach your MCP server.">
+<link rel="canonical" href="https://dkhproject.github.io/mcp-lurk/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="mcp-lurk — Learn first, lock later">
+<meta property="og:description" content="MCP security proxy: watch tool calls first, approve a least-privilege policy rule by rule, then block .env and other sensitive paths.">
+<meta property="og:url" content="https://dkhproject.github.io/mcp-lurk/">
+<meta property="og:image" content="https://raw.githubusercontent.com/dkhproject/mcp-lurk/main/assets/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://raw.githubusercontent.com/dkhproject/mcp-lurk/main/assets/icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "mcp-lurk",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux, macOS, Windows",
+  "description": "Open-source MCP security proxy: watch tool calls first, approve a least-privilege policy rule by rule, then block .env, .ssh and *.pem from local MCP servers used by Claude Code, Cursor and Claude Desktop.",
+  "url": "https://dkhproject.github.io/mcp-lurk/",
+  "downloadUrl": "https://github.com/dkhproject/mcp-lurk/releases",
+  "softwareVersion": "0.1.0-beta.1",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:#0d1117; color:#e6edf3; line-height:1.6; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+  img.banner { width:100%; border-radius:12px; }
+  h1 { font-size: 2rem; margin: 28px 0 8px; }
+  h2 { margin-top: 40px; font-size: 1.3rem; }
+  a { color:#2ee6a8; }
+  code, pre { background:#161b22; border-radius:6px; }
+  code { padding: 2px 6px; }
+  pre { padding: 14px 16px; overflow-x:auto; }
+  .cta { display:inline-block; margin: 12px 12px 0 0; padding: 10px 18px; border-radius:8px; background:#2ee6a8; color:#0d1117; font-weight:600; text-decoration:none; }
+  .cta.secondary { background:transparent; color:#2ee6a8; border:1px solid #2ee6a8; }
+  footer { margin-top:56px; color:#8b949e; font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <img class="banner" src="https://raw.githubusercontent.com/dkhproject/mcp-lurk/main/assets/banner.png" alt="mcp-lurk — Learn first, lock later. MCP security proxy blocking .env">
+  <h1>mcp-lurk — an MCP security proxy</h1>
+  <p><strong>Learn first, lock later.</strong> Your filesystem MCP server can probably read the <code>.env</code> in the project it serves, and nothing asks you first. mcp-lurk sits between your AI client (Claude Code, Cursor, Claude Desktop) and a local MCP server, watches what the server actually accesses, turns that into a least-privilege policy you approve rule by rule, and then blocks everything else — <code>.env</code>, <code>.ssh/</code>, <code>*.pem</code> — before the call ever reaches the server.</p>
+  <a class="cta" href="https://github.com/dkhproject/mcp-lurk/releases">Download the beta</a>
+  <a class="cta secondary" href="https://github.com/dkhproject/mcp-lurk">View on GitHub</a>
+  <a class="cta secondary" href="https://github.com/dkhproject/mcp-lurk/releases/download/v0.1.0-beta.1/mcp-lurk-demo.mp4">Watch the 50-second demo</a>
+
+  <h2>How it works: watch, review, enforce</h2>
+  <p><strong>Watch</strong> records every <code>tools/call</code> to a local log without blocking anything, flagging accesses that enforce mode would deny. <strong>Review</strong> proposes <code>policy.toml</code> rules one <code>[y/N]</code> at a time — never broader than what was observed, never for a sensitive path. <strong>Enforce</strong> fails closed: unverifiable or uncovered calls are denied before the server sees them.</p>
+  <pre>mcp-lurk run --mode watch -- npx -y @modelcontextprotocol/server-filesystem .
+mcp-lurk review
+mcp-lurk run --mode enforce --policy policy.toml -- npx -y @modelcontextprotocol/server-filesystem .</pre>
+
+  <h2>Why not just write the policy by hand?</h2>
+  <p>Because guessing every path an agent legitimately needs is miserable work, so nobody does it. mcp-lurk derives the policy from calls that really happened, then locks it down.</p>
+
+  <h2>Frequently asked questions</h2>
+  <h3>How do I stop Claude Code or Cursor from reading my .env file?</h3>
+  <p>Put mcp-lurk in front of the MCP server your client talks to. Sensitive paths like <code>.env</code>, <code>.ssh/</code> and <code>*.pem</code> are hard-blocked in enforce mode, after path normalization, and a tool-only allow rule cannot bypass that.</p>
+  <h3>Is mcp-lurk an MCP server?</h3>
+  <p>No. It is a stdio proxy with no tools of its own. Your client launches mcp-lurk, and mcp-lurk launches your real MCP server.</p>
+  <h3>Which platforms are supported?</h3>
+  <p>Linux, macOS (Intel and Apple Silicon) and Windows. One Rust binary, no Node or Python runtime, no network calls, no telemetry.</p>
+  <h3>Is it free?</h3>
+  <p>Yes — open source under the MIT license.</p>
+
+  <footer>mcp-lurk is beta software (0.1.0-beta.1): the CLI and policy format may change before 0.1.0, and it should not be your only layer of security. <a href="https://github.com/dkhproject/mcp-lurk">github.com/dkhproject/mcp-lurk</a></footer>
+</main>
+</body>
+</html>
