@@ -671,7 +671,13 @@ fn absolute_path_outside_base_is_labelled_absolute() {
     let out = stdout(&output);
     assert!(out.contains("/etc/**"), "{out}");
     assert!(out.contains("absolute"), "must label absolute: {out}");
-    assert!(project.policy_text().contains("\"/etc/**\""));
+    // macOS canonicalizes /etc to /private/etc via symlink resolution.
+    let expected = if cfg!(target_os = "macos") {
+        "\"/private/etc/**\""
+    } else {
+        "\"/etc/**\""
+    };
+    assert!(project.policy_text().contains(expected));
 }
 
 #[test]
