@@ -6,9 +6,13 @@
 //! and signals. Watch logging / enforce / review are later stages and
 //! are not exercised here (see watch_mode.rs / enforce_mode.rs).
 
-use std::io::{BufRead, BufReader, Write};
+use std::io::Write;
+#[cfg(unix)]
+use std::io::{BufRead, BufReader};
 use std::path::PathBuf;
-use std::process::{Child, Command, Output, Stdio};
+#[cfg(unix)]
+use std::process::Child;
+use std::process::{Command, Output, Stdio};
 use std::time::{Duration, Instant};
 
 fn mock_path() -> PathBuf {
