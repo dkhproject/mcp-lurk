@@ -347,6 +347,27 @@ for you, never to allow a sensitive path, and never to edit
 or copy it into wherever your client loads skills from. It ships
 in the git repo, not in the crates.io package.
 
+## FAQ
+
+**How do I stop Claude Code or Cursor from reading my `.env`?**
+Put mcp-lurk in front of the MCP server your client talks to.
+Sensitive paths (`.env`, `.ssh/`, `*.pem`, …) are hard-blocked in
+enforce mode after path normalization, and a tool-only allow rule
+cannot bypass that.
+
+**Is mcp-lurk an MCP server?** No. It is a stdio proxy with no
+tools of its own: your client launches mcp-lurk, and mcp-lurk
+launches your real MCP server.
+
+**Which MCP clients does it work with?** Any client that launches
+local stdio MCP servers — Claude Code, Cursor, Claude Desktop,
+and similar. See [Use it with a real MCP
+client](#use-it-with-a-real-mcp-client).
+
+**Does it send my data anywhere?** No. One Rust binary, no network
+calls, no telemetry. The watch log stays on your machine and
+records metadata only, with secrets redacted.
+
 ## Contributing
 
 Presets are the easiest first PR and need no Rust. See
