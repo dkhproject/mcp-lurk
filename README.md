@@ -5,6 +5,7 @@
 # mcp-lurk — an MCP security proxy
 
 [![CI](https://github.com/dkhproject/mcp-lurk/actions/workflows/ci.yml/badge.svg)](https://github.com/dkhproject/mcp-lurk/actions/workflows/ci.yml)
+[![crates.io](https://img.shields.io/crates/v/mcp-lurk.svg)](https://crates.io/crates/mcp-lurk)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Learn first, lock later.**
@@ -28,9 +29,9 @@ from calls that really happened.
 > **Status: beta, version 0.1.0-beta.1.** The full watch → review →
 > enforce loop works, CI is green on Ubuntu, Windows, and macOS,
 > and prebuilt binaries are on the
-> [releases page](https://github.com/dkhproject/mcp-lurk/releases).
-> A crates.io release is coming separately; until then, use a
-> release binary or build from source (below).
+> [releases page](https://github.com/dkhproject/mcp-lurk/releases),
+> and the beta is on
+> [crates.io](https://crates.io/crates/mcp-lurk).
 >
 > Treat it as a beta: bug reports and setup feedback are exactly
 > what it is for, the CLI and policy format may still change
@@ -107,23 +108,20 @@ diagnostics go to stderr, JSON-RPC stays on stdout):
 
 ## Install
 
-Once the beta is published, installation will be one command.
-It is **not available yet**, so do not run it today. Note the
-explicit version: crates.io does not select prereleases by
-default, so plain `cargo install mcp-lurk` will not pick the
-beta up.
+Installation is one command. Note the explicit version:
+crates.io does not select prereleases by default, so plain
+`cargo install mcp-lurk` will not pick the beta up.
 
 ```bash
-cargo install mcp-lurk --version 0.1.0-beta.1   # after publish; prebuilt binaries will be on GitHub Releases
+cargo install mcp-lurk --version 0.1.0-beta.1
 ```
 
-Prebuilt binaries will be attached to each GitHub Release for
+Prebuilt binaries are attached to each GitHub Release for
 Linux (x86_64), macOS (Apple Silicon and Intel), and Windows
 (x86_64), each with a `.sha256` checksum file; verify the
-checksum before running one. Until the first release exists,
-build from a source checkout (requires a Rust toolchain;
-declared MSRV 1.88, set by dependencies, developed and tested on a
-newer stable; see RELEASE.md in the repo):
+checksum before running one. Or build from a source checkout
+(requires a Rust toolchain; declared MSRV 1.88, set by
+dependencies, developed and tested on a newer stable):
 
 ```bash
 cargo install --path .       # installs mcp-lurk into ~/.cargo/bin
