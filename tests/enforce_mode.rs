@@ -184,7 +184,10 @@ fn stderr(output: &Output) -> String {
 
 /// How many `tools/call` lines the mock actually received.
 fn mock_tool_hits(output: &Output) -> usize {
-    stderr(output).matches("received tools/call").count()
+    // Count the mock's "received" prefix only: proxy diagnostics
+    // share stderr and can interleave mid-line, splitting
+    // "received tools/call" across lines (seen in CI).
+    stderr(output).matches("mock-mcp-server: received").count()
 }
 
 #[test]
